@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Qidiruv natijalari | TrueMarket{% endblock %}
+
+{% block content %}
+
+<h2>Qidiruv natijalari</h2>
+
+<p>
+    {% if query %}
+        "{{ query }}" bo‘yicha
+    {% endif %}
+
+    {% if selected_category %}
+        {{ selected_category }} kategoriyasi
+    {% endif %}
+
+    — {{ q_products|length }} ta mahsulot topildi
+</p>
+
+<hr>
+
+<!-- PRODUCTS -->
+<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px;">
+
+    {% for product in q_products %}
+        <div style="background:white; padding:10px; border-radius:10px;">
+
+            <!-- IMAGE -->
+            <a href="{% url 'product_detail' product.id %}">
+                {% if product.images.first %}
+                    <img src="{{ product.images.first.photo.url }}" style="width:100%; border-radius:10px;">
+                {% else %}
+                    <p>Rasm yo‘q</p>
+                {% endif %}
+            </a>
+
+            <!-- INFO -->
+            <p>{{ product.category.title }}</p>
+
+            <h3>
+                <a href="{% url 'product_detail' product.id %}">
+                    {{ product.title }}
+                </a>
+            </h3>
+
+            <!-- PRICE -->
+            <p>
+                <strong>${{ product.final_price }}</strong>
+                {% if product.discount %}
+                    <del>${{ product.price }}</del>
+                {% endif %}
+            </p>
+
+        </div>
+    {% empty %}
+        <p>Hech qanday mahsulot topilmadi</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

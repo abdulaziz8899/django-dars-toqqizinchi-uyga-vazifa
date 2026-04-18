@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Wishlist | TrueMarket{% endblock %}
+
+{% block content %}
+
+<h2>Wishlist</h2>
+<p>Saqlangan mahsulotlar</p>
+
+<hr>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px;">
+
+    {% for saved in saved_products %}
+        <div style="background:white; padding:10px; border-radius:10px;">
+
+            <!-- IMAGE -->
+            <a href="{% url 'product_detail' saved.product.id %}">
+                {% if saved.product.images.first %}
+                    <img src="{{ saved.product.images.first.photo.url }}" style="width:100%; border-radius:10px;">
+                {% else %}
+                    <p>Rasm yo‘q</p>
+                {% endif %}
+            </a>
+
+            <!-- INFO -->
+            <p>{{ saved.product.category.title }}</p>
+
+            <h3>
+                <a href="{% url 'product_detail' saved.product.id %}">
+                    {{ saved.product.title }}
+                </a>
+            </h3>
+
+            <!-- PRICE -->
+            <p>
+                <strong>${{ saved.product.final_price }}</strong>
+                {% if saved.product.discount %}
+                    <del>${{ saved.product.price }}</del>
+                {% endif %}
+            </p>
+
+        </div>
+    {% empty %}
+        <p>Wishlist bo‘sh</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

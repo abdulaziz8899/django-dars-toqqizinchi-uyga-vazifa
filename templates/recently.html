@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Yaqinda ko‘rilganlar | TrueMarket{% endblock %}
+
+{% block content %}
+
+<h2>Yaqinda ko‘rilgan mahsulotlar</h2>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px;">
+
+    {% for item in recently_products %}
+        <div style="background:white; padding:10px; border-radius:10px;">
+
+            <!-- IMAGE -->
+            <a href="{% url 'product_detail' item.product.id %}">
+                {% if item.product.images.first %}
+                    <img src="{{ item.product.images.first.photo.url }}" style="width:100%; border-radius:10px;">
+                {% else %}
+                    <p>Rasm yo‘q</p>
+                {% endif %}
+            </a>
+
+            <!-- INFO -->
+            <p>{{ item.product.category.title }}</p>
+
+            <h3>
+                <a href="{% url 'product_detail' item.product.id %}">
+                    {{ item.product.title }}
+                </a>
+            </h3>
+
+            <!-- PRICE -->
+            <p>
+                <strong>${{ item.product.final_price }}</strong>
+                {% if item.product.discount %}
+                    <del>${{ item.product.price }}</del>
+                {% endif %}
+            </p>
+
+        </div>
+    {% empty %}
+        <p>Yaqinda ko‘rilgan mahsulot yo‘q</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

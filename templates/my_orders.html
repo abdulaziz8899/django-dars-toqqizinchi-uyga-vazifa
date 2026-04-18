@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Buyurtmalarim | TrueMarket{% endblock %}
+
+{% block content %}
+
+<h2>Buyurtmalarim</h2>
+<p>To‘langan, bekor qilingan va tugallangan buyurtmalar</p>
+
+<!-- FILTER -->
+<div style="margin-bottom:20px;">
+    <a href="{% url 'my-orders' %}">Tugallangan</a> |
+    <a href="{% url 'my-orders' %}?new=1">To‘langan</a> |
+    <a href="{% url 'my-orders' %}?cancelled=1">Bekor qilingan</a>
+</div>
+
+<!-- ORDERS -->
+{% if request.GET.new %}
+    {% for order in new_orders %}
+        <div style="background:white; padding:10px; margin-bottom:10px; border-radius:10px;">
+            <p><strong>ID:</strong> {{ order.id }}</p>
+            <p><strong>Holati:</strong> To‘langan</p>
+            <p><strong>Summa:</strong> ${{ order.total_price }}</p>
+            <p><strong>Sana:</strong> {{ order.created_at }}</p>
+        </div>
+    {% empty %}
+        <p>To‘langan buyurtmalar yo‘q</p>
+    {% endfor %}
+
+{% elif request.GET.cancelled %}
+    {% for order in cancelled_orders %}
+        <div style="background:white; padding:10px; margin-bottom:10px; border-radius:10px;">
+            <p><strong>ID:</strong> {{ order.id }}</p>
+            <p><strong>Holati:</strong> Bekor qilingan</p>
+            <p><strong>Summa:</strong> ${{ order.total_price }}</p>
+            <p><strong>Sana:</strong> {{ order.created_at }}</p>
+        </div>
+    {% empty %}
+        <p>Bekor qilingan buyurtmalar yo‘q</p>
+    {% endfor %}
+
+{% else %}
+    {% for order in done_orders %}
+        <div style="background:white; padding:10px; margin-bottom:10px; border-radius:10px;">
+            <p><strong>ID:</strong> {{ order.id }}</p>
+            <p><strong>Holati:</strong> Tugallangan</p>
+            <p><strong>Summa:</strong> ${{ order.total_price }}</p>
+            <p><strong>Sana:</strong> {{ order.created_at }}</p>
+        </div>
+    {% empty %}
+        <p>Buyurtmalar yo‘q</p>
+    {% endfor %}
+{% endif %}
+
+{% endblock %}

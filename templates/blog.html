@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Blog | TrueMarket{% endblock %}
+
+{% block content %}
+
+<h1>Blog</h1>
+<p>Yangiliklar va foydali maqolalar</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+
+    {% for post in posts %}
+        <div style="background: white; padding: 15px; border-radius: 10px;">
+            
+            <!-- IMAGE -->
+            <a href="{% url 'blog-detail' post.id %}">
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width:100%; border-radius:10px;">
+            </a>
+
+            <!-- DATE -->
+            <p style="color: gray; font-size: 14px;">
+                {{ post.created_at|date:"d M Y" }}
+            </p>
+
+            <!-- TITLE -->
+            <h3>
+                <a href="{% url 'blog-detail' post.id %}" style="color:black;">
+                    {{ post.title }}
+                </a>
+            </h3>
+
+            <!-- LINK -->
+            <a href="{% url 'blog-detail' post.id %}" style="color:#00adb5;">
+                To‘liq o‘qish →
+            </a>
+
+        </div>
+    {% empty %}
+        <p>Blog postlar hali qo‘shilmagan.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.title }} | TrueMarket{% endblock %}
+
+{% block content %}
+
+<div style="display:flex; gap:30px; flex-wrap:wrap;">
+
+    <!-- IMAGE -->
+    <div style="flex:1;">
+        {% if product.images.first %}
+            <img src="{{ product.images.first.photo.url }}" style="width:100%; border-radius:10px;">
+        {% else %}
+            <p>Rasm yo‘q</p>
+        {% endif %}
+    </div>
+
+    <!-- INFO -->
+    <div style="flex:1;">
+        <h2>{{ product.title }}</h2>
+        <p>Kategoriya: {{ product.category.title }}</p>
+
+        <p>
+            <strong>${{ product.final_price }}</strong>
+            {% if product.discount %}
+                <del>${{ product.price }}</del>
+            {% endif %}
+        </p>
+
+        <p>{{ product.desc }}</p>
+
+        <p>Ko‘rishlar: {{ product_view_count }}</p>
+
+        <!-- ADD TO CART -->
+        <form method="post" action="">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="1" min="1">
+            <button type="submit">Savatga qo‘shish</button>
+        </form>
+
+        <br>
+        <a href="{% url 'index' %}">← Orqaga</a>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- COMMENTS -->
+<h3>Sharhlar</h3>
+
+{% if request.user.is_authenticated %}
+
+    {% if user_comment %}
+        <form method="post" action="{% url 'comment-update' user_comment.id %}">
+            {% csrf_token %}
+            <textarea name="text">{{ user_comment.text }}</textarea>
+            <br>
+            <button type="submit">Yangilash</button>
+        </form>
+
+        <form method="post" action="{% url 'comment-delete' user_comment.id %}">
+            {% csrf_token %}
+            <button type="submit">O‘chirish</button>
+        </form>
+
+    {% else %}
+        <form method="post" action="{% url 'comment-create' product.id %}">
+            {% csrf_token %}
+            <textarea name="text" placeholder="Fikr yozing"></textarea>
+            <br>
+            <button type="submit">Yuborish</button>
+        </form>
+    {% endif %}
+
+{% else %}
+    <p>Sharh yozish uchun login qiling</p>
+{% endif %}
+
+<!-- COMMENT LIST -->
+{% for comment in comments %}
+    <div style="background:white; padding:10px; margin:10px 0; border-radius:10px;">
+        <strong>{{ comment.user.username }}</strong>
+        <p>{{ comment.text }}</p>
+        <small>{{ comment.created_at }}</small>
+    </div>
+{% empty %}
+    <p>Sharh yo‘q</p>
+{% endfor %}
+
+<hr>
+
+<!-- RELATED PRODUCTS -->
+<h3>O‘xshash mahsulotlar</h3>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px;">
+    {% for item in related_products %}
+        <div style="background:white; padding:10px;">
+            <a href="{% url 'product_detail' item.id %}">
+                {% if item.images.first %}
+                    <img src="{{ item.images.first.photo.url }}" style="width:100%;">
+                {% endif %}
+                <p>{{ item.title }}</p>
+            </a>
+        </div>
+    {% empty %}
+        <p>Yo‘q</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
